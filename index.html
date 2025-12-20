@@ -164,6 +164,53 @@
       body, .swatch { transition: none; }
       .swatch:hover { transform: none; }
     }
+
+    .corner-badge {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.18);
+      background: rgba(255,255,255,.70);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.10);
+
+      font-size: 12.5px;
+      line-height: 1;
+      color: rgba(0,0,0,.75);
+      user-select: none;
+    }
+
+    .corner-badge a {
+      color: rgba(0,0,0,.80);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0,0,0,.22);
+    }
+
+    .corner-badge a:hover {
+      border-bottom-color: rgba(0,0,0,.45);
+    }
+
+    .corner-badge .sep {
+      opacity: .55;
+    }
+
+    /* On very small screens, tuck it in a bit */
+    @media (max-width: 420px) {
+      .corner-badge {
+        right: 10px;
+        bottom: 10px;
+        font-size: 12px;
+        padding: 7px 9px;
+      }
+    }
+
   </style>
 </head>
 
@@ -184,6 +231,15 @@
       </div>
     </section>
   </div>
+
+  <div class="corner-badge" role="contentinfo">
+    <span>Made by <a href="https://links.davecross.co.uk/">Dave Cross</a></span>
+    <span class="sep">·</span>
+    <a href="https://github.com/davorg/pantone">Code on GitHub</a>
+    <span class="sep">·</span>
+    <span>Patches welcome</span>
+  </div>
+
 
   <script>
     // Your JSON, used directly
