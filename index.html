@@ -359,6 +359,26 @@
       return entries;
     }
 
+    function selectButton(btn) {
+      clearPressed();
+      btn.setAttribute("aria-pressed", "true");
+      const entry = entries.find(e => e.id === btn.dataset.id);
+      if (entry) showDetails(entry);
+    }
+
+    function selectYearFromHash() {
+      const m = window.location.hash.match(/^#(\d{4})$/);
+      if (!m) return false;
+
+      const year = m[1];
+      // If a year has multiple colours (e.g. 2016/2021), pick the first
+      const btn = grid.querySelector(`.swatch[data-year="${year}"]`);
+      if (!btn) return false;
+
+      selectButton(btn);
+      return true;
+    }
+
     // --- Build UI ---
     const grid = document.getElementById("grid");
     const details = document.getElementById("details");
@@ -401,6 +421,7 @@
       btn.setAttribute("aria-label", `${entry.year} ${entry.name} (${entry.hex})`);
       btn.setAttribute("aria-pressed", "false");
       btn.dataset.id = entry.id;
+      btn.dataset.year = entry.year;
 
       const year = document.createElement("span");
       year.className = "year";
@@ -410,13 +431,20 @@
       btn.appendChild(year);
 
       btn.addEventListener("click", () => {
-        clearPressed();
-        btn.setAttribute("aria-pressed", "true");
-        showDetails(entry);
+        window.location.hash = `#${entry.year}`;
+        selectButton(btn);
       });
 
       grid.appendChild(btn);
     }
+
+    // Initialise from fragment, if present
+    selectYearFromHash();
+
+    // Support changing the fragment manually / back button etc.
+    window.addEventListener("hashchange", () => {
+      selectYearFromHash();
+    });
   </script>
 </body>
 </html>

@@ -15,6 +15,7 @@ When you open the site you’ll see a grid of small squares—one per *colour* l
   * set the page background to that colour
   * reveal the colour details immediately below the grid
 * The year label inside each swatch automatically switches between **black** and **white** for legibility.
+* You can link directly to a particular year using a URL fragment, e.g. https://davorg.dev/pantone/#2026
 
 ## Tech
 
