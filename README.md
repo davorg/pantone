@@ -15,13 +15,17 @@ When you open the site you’ll see a grid of small squares—one per *colour* l
   * set the page background to that colour
   * reveal the colour details immediately below the grid
 * The year label inside each swatch automatically switches between **black** and **white** for legibility.
-* You can link directly to a particular year using a URL fragment, e.g. https://davorg.dev/pantone/#2026
+* Each selection has a shareable URL, e.g. https://davorg.dev/pantone/2026/.
+* For years with two colours, the second colour has its own URL, e.g. https://davorg.dev/pantone/2021/illuminating/.
+* Existing `#year` links still work and are upgraded to the new URLs.
+* Open Graph and Twitter cards show a 1200 × 630 PNG with the selected colour's background, name, and year. The default card shows a fan of colour swatches.
 
 ## Tech
 
-* Plain **HTML/CSS/JavaScript** (no build step)
+* Plain **HTML/CSS/JavaScript**, served directly by GitHub Pages
 * Google Fonts (Cormorant Garamond + Inter) for a “classy” look
-* Colour data embedded as JSON in the page
+* Colour data embedded as JSON in `assets/app.js`
+* Pre-generated HTML pages and PNGs so social crawlers receive the correct metadata without running JavaScript
 
 ## Data source
 
@@ -31,9 +35,7 @@ The colour list is derived from the “Color of the Year” section of the Panto
 
 ## Local development
 
-Because this is static HTML, you can simply open the file in a browser.
-
-If you prefer running a local server (recommended for testing any future JS changes):
+Run a local server to test selection URLs and browser history:
 
 ### Python
 
@@ -50,6 +52,20 @@ Then visit:
 ```bash
 npx serve
 ```
+
+## Updating colours or share images
+
+Edit the colour data in `assets/app.js` and the shared page layout in `index.html`.
+Then regenerate the year pages and images:
+
+```bash
+python3 -m pip install -r scripts/requirements.txt
+python3 scripts/generate-social.py
+```
+
+Commit the generated year directories, `assets/og/`, and updated `index.html` alongside your source changes. GitHub Pages serves these files directly; deployment needs no Python or build command. Regenerate after changing the page template, colour data, image design, or metadata.
+
+The generator uses bundled Liberation fonts under the SIL Open Font License (see `assets/fonts/LICENSE`).
 
 ## Deploy
 
